@@ -6,7 +6,8 @@ using UnityEngine;
     public enum LayerInGame
     {
         LayerPlayer = 7,
-        LayerEnemy = 8
+        LayerEnemy = 8,
+        None = 10
     }
    
 

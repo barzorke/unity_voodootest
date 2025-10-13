@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public class PoolManagerBase : MonoBehaviour, DestructibleInterface
 {
+    public float spawnSpeed = 0.05f;
+
     public static List<GameObject> PoolGameObjectInGame = new List<GameObject>();
 
 	protected List<Stack<GameObject>> pools = new List<Stack<GameObject>>();
@@ -72,7 +74,7 @@ public class PoolManagerBase : MonoBehaviour, DestructibleInterface
         toPop.GetComponent<Destructible>().privateDestructibleInterfacesListenner.Add(this);
         toPop.GetComponent<Destructible>().MaximumHealth = roots[etage].GetComponent<Destructible>().MaximumHealth;
 
-        Mover.Instance.ToMove.Add(toPop);
+        Mover.Instance.ToMove.Add(toPop, 1);
 
         return toPop;
     }
@@ -94,25 +96,26 @@ public class PoolManagerBase : MonoBehaviour, DestructibleInterface
 #endif
         }
         //else
-     //   {
-      //      toPop = generate(etage);
-      //      toPop.name += "Extra";
-     //   }
+        //   {
+        //      toPop = generate(etage);
+        //      toPop.name += "Extra";
+        //   }
 
         toPop.GetComponent<Destructible>().goAlive();
 
-      
-       
+        Mover.Instance.ToMove[toPop] = spawnSpeed;
+
         return toPop;
     }
 
     public void OnDeath(GameObject deadObject) 
     {
-      //  Debug.Log(deadObject.name + " destroyed");
+        //  Debug.Log(deadObject.name + " destroyed");
         // MOVE
         //Debug.Log (pools [etage].Count);
 
         //Debug.Log (pools [etage].Count);
+        pools[0].Push(deadObject);
         PoolGameObjectInGame.Remove(deadObject);
         currentSpawned--;
     }
