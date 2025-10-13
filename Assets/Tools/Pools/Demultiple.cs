@@ -17,11 +17,12 @@ public class Demultiple : MonoBehaviour
 
         collision.transform.position += collision.transform.forward * forwardMove;
         Mover.Instance.ToMove[collision.gameObject] *= speedMult;
+        float speedCurrent = Mover.Instance.ToMove[collision.gameObject];
 
         for (int i = 1; i < multiplier; i++)
         {
             GameObject newPop = PoolManager.pop(0);
-            Mover.Instance.ToMove[newPop] *= speedMult;
+            Mover.Instance.ToMove[newPop] *= speedCurrent;
 
             newPop.transform.rotation = collision.gameObject.transform.rotation;
             newPop.layer = (int)LayerInGame.LayerPlayer;
