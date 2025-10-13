@@ -6,10 +6,14 @@ public class Spawner : MonoBehaviour
 {
     public PoolManagerBase _factory;
 
+    public LayerInGame Tag;
     public float SpawnDelay = 1;
     public float SpawnRandomArea;
 
     private float _currentDelay;
+
+
+
 
     // Update is called once per frame
     private void Spawn()
@@ -17,6 +21,8 @@ public class Spawner : MonoBehaviour
         GameObject spawned = _factory.pop(0);
         spawned.transform.position = transform.position + transform.right * Random.Range(-SpawnRandomArea, SpawnRandomArea);
         spawned.transform.rotation = transform.rotation;
+
+        spawned.layer = (int)Tag;
     }
 
     private void Update()

@@ -10,13 +10,14 @@ public class PlayerInput : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.Q))
+        if (Input.GetKey(KeyCode.Q) ||
+            Input.GetKey(KeyCode.A))
         {
-            transform.position += transform.right * Speed;
+            transform.position += transform.right * -Speed;
         }
         if (Input.GetKey(KeyCode.D))
         {
-            transform.position += transform.right * -Speed;
+            transform.position += transform.right * +Speed;
         }
 
         transform.position = new Vector3(Mathf.Clamp(transform.position.x, -MaxRange, MaxRange),
