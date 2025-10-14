@@ -12,7 +12,7 @@ public class Spawner : MonoBehaviour
 
     private float _currentDelay;
 
-
+    public float spawnRandomRadiusAngle = 15;
 
 
     // Update is called once per frame
@@ -22,7 +22,14 @@ public class Spawner : MonoBehaviour
         spawned.transform.position = transform.position
             + transform.right * Random.Range(-SpawnRandomArea.x, SpawnRandomArea.x)
             + transform.up * Random.Range(-SpawnRandomArea.y, SpawnRandomArea.y);
-        spawned.transform.rotation = transform.rotation;
+
+
+        float randomAngle = Random.Range(0, spawnRandomRadiusAngle);
+        Quaternion rotation = Quaternion.AngleAxis(randomAngle, Random.onUnitSphere);
+
+        Vector3 newRandomDiraction = rotation * transform.forward;
+
+        spawned.transform.rotation = Quaternion.LookRotation(newRandomDiraction);// transform.rotation;
 
         spawned.layer = (int)Tag;
     }
