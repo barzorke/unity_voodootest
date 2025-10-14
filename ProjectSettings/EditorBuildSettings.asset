@@ -7,4 +7,6 @@ EditorBuildSettings:
   m_Scenes: []
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: f28b79f933bc0af41a6b0a4e83493d81, type: 2}
+    com.unity.input.settings: {fileID: 11400000, guid: ea772af8a9fadc74b8669367330306e9, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4477e321a68b4374595e53d74b986542, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: acc9a31954d166b4ca9d5405da4a95c5, type: 2}
