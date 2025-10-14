@@ -6,6 +6,7 @@ TagManager:
   tags:
   - SplineExit
   - SplineEntrance
+  - RecordCam
   layers:
   - Default
   - TransparentFX
