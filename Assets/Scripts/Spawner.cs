@@ -8,7 +8,7 @@ public class Spawner : MonoBehaviour
 
     public LayerInGame Tag;
     public float SpawnDelay = 1;
-    public float SpawnRandomArea;
+    public Vector2 SpawnRandomArea = new Vector2(5,5);
 
     private float _currentDelay;
 
@@ -19,7 +19,9 @@ public class Spawner : MonoBehaviour
     private void Spawn()
     {
         GameObject spawned = _factory.pop(0);
-        spawned.transform.position = transform.position + transform.right * Random.Range(-SpawnRandomArea, SpawnRandomArea);
+        spawned.transform.position = transform.position
+            + transform.right * Random.Range(-SpawnRandomArea.x, SpawnRandomArea.x)
+            + transform.up * Random.Range(-SpawnRandomArea.y, SpawnRandomArea.y);
         spawned.transform.rotation = transform.rotation;
 
         spawned.layer = (int)Tag;
@@ -39,6 +41,6 @@ public class Spawner : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
-        Gizmos.DrawWireCube(transform.position, new Vector3(1, SpawnRandomArea, 1));
+        Gizmos.DrawWireCube(transform.position, new Vector3(SpawnRandomArea.x, SpawnRandomArea.y, 1));
     }
 }
