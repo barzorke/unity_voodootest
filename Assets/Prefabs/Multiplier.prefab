@@ -264,7 +264,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PoolManager: {fileID: 0}
   multiplier: 2
-  speedMult: 2
+  speedMult: 0.5
   spawnRandomRadiusAngle: 20
 --- !u!64 &5575320485354078364
 MeshCollider:

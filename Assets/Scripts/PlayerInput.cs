@@ -43,13 +43,13 @@ public class PlayerInput : MonoBehaviour
 
     public void OnAttack(InputValue input)
     {
-        Debug.Log(input.isPressed);
-        CannonSpawner.enabled = input.isPressed;
+        
+        CannonSpawner.enabled = !CannonSpawner.enabled;
     }
 
     public void OnInteract(InputValue input)
     {
-        EnemySpawner.enabled = input.isPressed;
+        EnemySpawner.enabled = !EnemySpawner.enabled;
         foreach (var item in Cat.transform.GetComponentsInChildren<Destructible>())
         {
             item.goDeath();

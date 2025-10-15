@@ -122,7 +122,7 @@ MonoBehaviour:
   _maskForShield:
     serializedVersion: 2
     m_Bits: 0
-  dieType: 1
+  dieType: 0
   IsHealthPoints: 0
   MaximumHealth: 1
   damageReduction: 0
