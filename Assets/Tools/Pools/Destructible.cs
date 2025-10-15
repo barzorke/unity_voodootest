@@ -42,7 +42,7 @@ public class Destructible : MonoBehaviour
 
     public GameObject forceFieldObject;
 
-    public bool IsAlive { get; private set; }
+    public bool IsAlive { get; private set; } = true;
 
     public enum UnvulnerableMode
     {

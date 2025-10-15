@@ -35,7 +35,7 @@ Shader "Hidden/Toony Colors Pro 2/Variants/Mobile Matcap"
 		
 		CGPROGRAM
 		
-		#include "../Include/TCP2_Include.cginc"
+		#include "Assets/Plugins/JMO Assets/Toony Colors Pro/Shaders/Include/TCP2_Include.cginc"
 		
 		#pragma surface surf ToonyColors nodirlightmap vertex:vert noforwardadd halfasview
 		#pragma target 2.0

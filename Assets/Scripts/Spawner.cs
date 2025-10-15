@@ -38,9 +38,9 @@ public class Spawner : MonoBehaviour
     {
         _currentDelay += Time.deltaTime;
 
-        if (_currentDelay >= SpawnDelay)
+        while (_currentDelay >= SpawnDelay)
         {
-            _currentDelay = 0;
+            _currentDelay -= SpawnDelay;
             Spawn();
         }
     }
