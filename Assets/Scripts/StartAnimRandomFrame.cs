@@ -8,5 +8,7 @@ public class StartAnimRandomFrame : MonoBehaviour
     {
 
         GetComponent<Animator>().Play(0, -1, Random.value);
+        if (GetComponent<AudioSource>())
+            GetComponent<AudioSource>().Play((ulong)Random.value);
     }
 }

@@ -10,6 +10,8 @@ public class Spawner : MonoBehaviour
     public float SpawnDelay = 1;
     public Vector2 SpawnRandomArea = new Vector2(5,5);
 
+    public AudioClip SpawnSound;
+
     private float _currentDelay;
 
     public float spawnRandomRadiusAngle = 15;
@@ -32,6 +34,9 @@ public class Spawner : MonoBehaviour
         spawned.transform.rotation = Quaternion.LookRotation(newRandomDiraction);// transform.rotation;
 
         spawned.layer = (int)Tag;
+
+        if (SpawnSound)
+            AudioManager.Instance.PlaySound(SpawnSound);
     }
 
     private void Update()

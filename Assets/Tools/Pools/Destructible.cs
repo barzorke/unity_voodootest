@@ -54,6 +54,7 @@ public class Destructible : MonoBehaviour
     public GameObject[] dieEffects;
     public GameObject[] getDamageEffects;
     public AudioClip[] dieSoundEffects;
+    public float SoundVolume = 1;
     public AudioClip[] getDamageSoundEffects;
 
     public GameObject[] dyingEffects;
@@ -352,7 +353,7 @@ public class Destructible : MonoBehaviour
             }
 
             if (dieSoundEffects.Length > 0)
-                AudioManager.Instance.PlaySound(dieSoundEffects[Random.Range(0, dieSoundEffects.Length)]);
+                AudioManager.Instance.PlaySound(dieSoundEffects[Random.Range(0, dieSoundEffects.Length)], SoundVolume);
 
 
 

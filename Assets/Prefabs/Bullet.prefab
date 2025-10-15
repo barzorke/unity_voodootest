@@ -139,7 +139,9 @@ MonoBehaviour:
   dieEffects:
   - {fileID: 6146545414153545494, guid: 61753401622c2a947a30e2147430e97d, type: 3}
   getDamageEffects: []
-  dieSoundEffects: []
+  dieSoundEffects:
+  - {fileID: 8300000, guid: 30d35a9db640e4244a79f3b398b2ab86, type: 3}
+  SoundVolume: 0.5
   getDamageSoundEffects: []
   dyingEffects: []
   lifeForDyingEffects: []

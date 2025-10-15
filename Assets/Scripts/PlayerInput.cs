@@ -14,6 +14,8 @@ public class PlayerInput : MonoBehaviour
     public Spawner EnemySpawner;
     public GameObject Cat;
 
+    public AudioClip Music;
+
     private void Start()
     {
         CannonSpawner.enabled = false;
@@ -50,9 +52,22 @@ public class PlayerInput : MonoBehaviour
     public void OnInteract(InputValue input)
     {
         EnemySpawner.enabled = !EnemySpawner.enabled;
+       if (!isdead)
+        {
+            StartCoroutine(Die());
+        }
+    }
+    bool isdead;
+    IEnumerator Die()
+    {
+        isdead = true;
         foreach (var item in Cat.transform.GetComponentsInChildren<Destructible>())
         {
+            yield return new WaitForSeconds(0.1f);
             item.goDeath();
         }
+
+        yield return new WaitForSeconds(1);
+        AudioManager.Instance.PlayMusic(Music);
     }
 }
