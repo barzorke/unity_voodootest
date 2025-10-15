@@ -216,8 +216,7 @@ MonoBehaviour:
   unvulnerableMode: 0
   blinkInvulnerableSpeed: 0.5
   forceFieldObject: {fileID: 0}
-  dieEffects:
-  - {fileID: 6146545414153545494, guid: 61753401622c2a947a30e2147430e97d, type: 3}
+  dieEffects: []
   getDamageEffects: []
   dieSoundEffects: []
   getDamageSoundEffects: []
@@ -281,8 +280,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Radius: 1.13
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!95 &6553326320484820275
 Animator:
   serializedVersion: 5

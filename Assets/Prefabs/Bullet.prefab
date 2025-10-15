@@ -135,7 +135,8 @@ MonoBehaviour:
   unvulnerableMode: 0
   blinkInvulnerableSpeed: 0.5
   forceFieldObject: {fileID: 0}
-  dieEffects: []
+  dieEffects:
+  - {fileID: 6146545414153545494, guid: 61753401622c2a947a30e2147430e97d, type: 3}
   getDamageEffects: []
   dieSoundEffects: []
   getDamageSoundEffects: []

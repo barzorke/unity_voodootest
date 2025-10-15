@@ -13,8 +13,8 @@ public class CollisionBam : MonoBehaviour
 
     private void OnTriggerEnter(Collider collision)
     {
-        if (gameObject.layer != (int)LayerInGame.LayerPlayer)
-            return;
+        //if (gameObject.layer == (int)LayerInGame.LayerPlayer)
+        //    return;
 
         Destructible otherDestructible = collision.gameObject.GetComponent<Destructible>();
         if (!otherDestructible)
