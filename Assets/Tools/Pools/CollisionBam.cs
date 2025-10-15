@@ -20,11 +20,17 @@ public class CollisionBam : MonoBehaviour
         if (!otherDestructible)
             return;
 
+        if (collision.tag == "Finish")
+        {
+            _destructible.goDeathNoAnimation();
+        }
+        else
+        {
 
-        int otherHealth = otherDestructible.currentHealth;
+            int otherHealth = otherDestructible.currentHealth;
 
-        otherDestructible.getDamage(_destructible.currentHealth);
-        GetComponent<Destructible>().getDamage(otherHealth);
-
+            otherDestructible.getDamage(_destructible.currentHealth);
+            GetComponent<Destructible>().getDamage(otherHealth);
+        }
     }
 }
